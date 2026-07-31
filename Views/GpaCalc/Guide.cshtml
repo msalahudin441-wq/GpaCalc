@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "GPA Calculation Guide for Freshers";
+}
+
+<div class="container mt-5 text-light">
+    <h2>Freshers' Guide to GPA Calculation</h2>
+    <p class="lead">New to university grading? Here is a simple breakdown of how GPA works!</p>
+    <hr class="border-secondary" />
+
+    <div class="row">
+        <div class="col-md-8">
+            <h4>1. What is Credit Hours (CH)?</h4>
+            <p>
+                Credit hours represent the weight of a course. A 3-credit hour course means 3 hours of lecture per week.
+                Courses with higher credit hours impact your overall GPA much more than lower credit hour courses!
+            </p>
+            <h4>How to Calculate Your GPA</h4>
+            <ol class="list-group list-group-numbered mb-4">
+                <li class="list-group-item bg-dark text-white border-secondary">
+                   
+                        <div class="fw-bold">Calculate points for each subject</div>
+                        Multiply the earned grade points of the subject by its credit hours.
+                        <div class="mt-2 p-2 bg-secondary text-white rounded">
+                            <strong>Formula:</strong> Subject Points = Grade Points × Credit Hours
+                            <br />
+                        
+                        <small class="text-muted">Example: 3.0 grade points × 3 credit hours = 9 points</small>
+                    </div>
+                </li>
+                <li class="list-group-item bg-dark text-white border-secondary">
+                    <div class="ms-2 me-auto">
+                        <div class="fw-bold">Add them all up</div>
+                        Add the points of all your subjects together to get your total points.
+                    </div>
+                </li>
+                <li class="list-group-item bg-dark text-white border-secondary">
+                    <div class="ms-2 me-auto">
+                        <div class="fw-bold">Divide by total credit hours</div>
+                        Divide your total points by the total credit hours of all subjects combined.
+                        <div class="mt-2 p-2 bg-secondary text-white rounded">
+                            <strong>Overall GPA Formula:</strong> GPA = Total Points ÷ Total Credit Hours
+                            <br />
+                            <small><em>Example: 42 total points ÷ 12 total credit hours = 3.50 GPA</em></small>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+
+            <h4>3. Grade Point Scale</h4>
+            <table class="table table-dark table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Letter Grade</th>
+                        <th>Grade Points</th>
+                        <th>Performance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>A / A+</td><td>4.0</td><td>Excellent</td></tr>
+                    <tr><td>A-</td><td>3.7</td><td>Very Good</td></tr>
+                    <tr><td>B+</td><td>3.3</td><td>Good</td></tr>
+                    <tr><td>B</td><td>3.0</td><td>Above Average</td></tr>
+                    <tr><td>C</td><td>2.0</td><td>Average</td></tr>
+                    <tr><td>F</td><td>0.0</td><td>Fail</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-controller="GpaCalc" asp-action="Index" class="btn btn-primary">Go to GPA Calculator</a>
+    </div>
+</div>

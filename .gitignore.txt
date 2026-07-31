@@ -1,0 +1,17 @@
+## Visual Studio / .NET Build Artifacts
+[Bb]in/
+[Ob]j/
+out/
+.vs/
+.vscode/
+
+## User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## OS generated files
+.DS_Store
+Thumbs.db

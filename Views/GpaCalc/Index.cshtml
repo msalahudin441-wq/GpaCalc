@@ -1,0 +1,57 @@
+﻿@model PractiseWebsite.Models.GpaViewModel
+
+@{
+    ViewData["Title"] = "Server-Side GPA Calculator";
+}
+
+<div class="container mt-5">
+    <h2>Server-Side GPA Calculator</h2>
+    <hr />
+
+    <form asp-action="Index" method="post" novalidate>
+        @for (int i = 0; i < Model.Subjects.Count; i++)
+        {
+            <div class="row mb-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Subject Name</label>
+                    <input asp-for="Subjects[i].SubjectName" class="form-control" placeholder="e.g. Calculus" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Grade</label>
+                    <select asp-for="Subjects[i].Grade" class="form-select">
+                        <option value="A">A (4.0)</option>
+                        <option value="A-">A- (3.7)</option>
+                        <option value="B+">B+ (3.3)</option>
+                        <option value="B">B (3.0)</option>
+                        <option value="B-">B- (2.7)</option>
+                        <option value="C+">C+ (2.3)</option>
+                        <option value="C">C (2.0)</option>
+                        <option value="D">D (1.0)</option>
+                        <option value="F">F (0.0)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Credit Hours</label>
+                    <input asp-for="Subjects[i].CreditHours" class="form-control" type="number" step="any" min="0.5" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" name="action" value="remove_@i" class="btn btn-danger w-100">Remove</button>
+                </div>
+            </div>
+        }
+
+        <div class="mt-4 mb-3">
+            <button type="submit" name="action" value="add" class="btn btn-secondary me-2">+ Add Subject</button>
+            <button type="submit" name="action" value="calculate" class="btn btn-primary">Calculate GPA</button>
+        </div>
+    </form>
+
+    @if (ViewBag.GPA != null)
+    {
+        <div class="mt-4">
+            <p class="font-monospace h4 text-success">
+                @ViewBag.GPA
+            </p>
+        </div>
+    }
+</div>

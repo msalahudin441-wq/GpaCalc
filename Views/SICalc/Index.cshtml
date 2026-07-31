@@ -1,0 +1,34 @@
+﻿@model PractiseWebsite.Models.SI
+
+@{
+    ViewData["Title"] = "Simple Interest Calculator";
+}
+
+<div class="container mt-5">
+    <h2>Simple Interest Calculator</h2>
+    <hr />
+
+    <form asp-action="Index">
+        <div class="form-group mb-3">
+            <label class="form-label">Principal Amount</label>
+            <input asp-for="_Principal" class="form-control" type="number" step="any" required />
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="form-label">Rate of Interest (%)</label>
+            <input asp-for="_Rate" class="form-control" type="number" step="any" required />
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="form-label">Time (Years)</label>
+            <input asp-for="_Time" class="form-control" type="number" step="any" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Calculate</button>
+    </form>
+    <p class="font-monospace">
+        @ViewBag.SimpleInterest
+    </p>
+
+   
+</div>
